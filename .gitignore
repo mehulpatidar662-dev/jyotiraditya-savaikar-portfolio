@@ -1,0 +1,12 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+.vscode/
+.idea/
+
+# Python / Node caches if run locally
+__pycache__/
+*.py[cod]
+node_modules/
+.vercel/

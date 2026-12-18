@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project — Jyotiraditya Savaikar</title>
+  <meta
+    name="description"
+    content="Project case study and pre-production frames by Jyotiraditya Savaikar."
+  />
+  <meta
+    name="keywords"
+    content="Jyotiraditya Savaikar, 2D animator, pre-production, case study, portfolio"
+  />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Project — Jyotiraditya Savaikar" />
+  <meta
+    property="og:description"
+    content="Project case study and pre-production frames by Jyotiraditya Savaikar."
+  />
+  <meta property="og:image" content="assets/images/work/jaimini_cover.webp" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Project — Jyotiraditya Savaikar" />
+  <meta
+    name="twitter:description"
+    content="Project case study and pre-production frames by Jyotiraditya Savaikar."
+  />
+
+  <!-- Inline SVG Emoji Favicon -->
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Space+Grotesk:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css?v=20261218" />
+</head>
+<body data-page="project">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" data-site-name>Jyotiraditya Savaikar</a>
+
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link is-active">Work</a>
+          <a href="about.html" class="nav-link">About me</a>
+        </nav>
+
+        <div class="social-links" data-social-links aria-label="Social links"></div>
+      </div>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="index.html" class="mobile-nav-link is-active">Work</a>
+        <a href="about.html" class="mobile-nav-link">About me</a>
+      </nav>
+      <div class="mobile-social-links" data-social-links aria-label="Social links"></div>
+    </div>
+  </div>
+
+  <main id="main-content" class="main-content">
+    <article class="project-detail" id="project-detail"></article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <p class="footer-copy" data-footer-copy>&copy; 2026 Jyotiraditya Savaikar</p>
+      <div class="social-links" data-social-links aria-label="Footer social links"></div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image viewer"
+    aria-hidden="true"
+  >
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+
+    <button type="button" class="lightbox-arrow lightbox-prev" id="lightbox-prev" aria-label="Previous image">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </button>
+
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+    </figure>
+
+    <button type="button" class="lightbox-arrow lightbox-next" id="lightbox-next" aria-label="Next image">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </button>
+
+    <div class="lightbox-counter" id="lightbox-counter" aria-live="polite"></div>
+  </div>
+
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="js/data.js?v=20261218b"></script>
+  <script src="js/main.js?v=20261218b"></script>
+</body>
+</html>
