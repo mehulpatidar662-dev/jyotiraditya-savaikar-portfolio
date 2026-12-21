@@ -322,7 +322,7 @@
 
     grid.innerHTML = list
       .map(
-        (project) => `
+        (project, idx) => `
       <article class="project-card">
         <a class="project-link" href="project.html?slug=${encodeURIComponent(project.slug)}">
           <div class="project-thumb-wrap">
@@ -333,7 +333,7 @@
               data-fallback-label="${escapeHtml(project.title)}"
               width="1200"
               height="900"
-              loading="lazy"
+              loading="${idx < 3 ? "eager" : "lazy"}"
               decoding="async"
             />
             <div class="project-overlay">
@@ -384,11 +384,10 @@
 
     if (!video) return;
 
-    if (typeof SITE !== "undefined" && SITE.showreel && SITE.showreel.src) {
-      if (video.getAttribute("src") !== SITE.showreel.src) {
-        video.setAttribute("src", SITE.showreel.src);
-      }
-    }
+    const showreelSrc =
+      (typeof SITE !== "undefined" && SITE.showreel && SITE.showreel.src) ||
+      video.dataset.src ||
+      "";
 
     video.muted = true;
     video.defaultMuted = true;
@@ -398,11 +397,27 @@
     if (prefersReducedMotion()) {
       video.autoplay = false;
       video.pause();
-    } else {
+      return;
+    }
+
+    // Defer loading the large showreel MP4 until after initial page paint
+    const startShowreel = () => {
+      if (!showreelSrc) return;
+      if (!video.getAttribute("src")) {
+        video.setAttribute("preload", "metadata");
+        video.setAttribute("src", showreelSrc);
+        video.load();
+      }
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {});
       }
+    };
+
+    if (document.readyState === "complete") {
+      window.setTimeout(startShowreel, 80);
+    } else {
+      window.addEventListener("load", () => window.setTimeout(startShowreel, 80), { once: true });
     }
   }
 
