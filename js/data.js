@@ -199,6 +199,54 @@ const PROJECTS = [
     ]
   },
   {
+    slug: "monkesh",
+    title: "Monkesh",
+    category: "illustration",
+    thumbnail: "assets/images/work/monkesh_01.webp",
+    media: [
+      {
+        type: "image",
+        src: "assets/images/work/monkesh_01.webp",
+        alt: "Monkesh title card"
+      },
+      {
+        type: "image",
+        src: "assets/images/work/monkesh_02.webp",
+        alt: "Monkesh sheet 02"
+      },
+      {
+        type: "image",
+        src: "assets/images/work/monkesh_03.webp",
+        alt: "Monkesh sheet 03"
+      },
+      {
+        type: "image",
+        src: "assets/images/work/monkesh_04.webp",
+        alt: "Monkesh sheet 04"
+      },
+      {
+        type: "image",
+        src: "assets/images/work/monkesh_05.webp",
+        alt: "Monkesh sheet 05"
+      },
+      {
+        type: "image",
+        src: "assets/images/work/monkesh_06.webp",
+        alt: "Monkesh sheet 06"
+      },
+      {
+        type: "image",
+        src: "assets/images/work/monkesh_07.webp",
+        alt: "Monkesh sheet 07"
+      },
+      {
+        type: "image",
+        src: "assets/images/work/monkesh_08.webp",
+        alt: "Monkesh sheet 08"
+      }
+    ]
+  },
+  {
     slug: "extra-work",
     title: "Extra Work",
     category: "illustration",
