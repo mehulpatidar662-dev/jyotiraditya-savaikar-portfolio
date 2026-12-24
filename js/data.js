@@ -150,7 +150,7 @@ const PROJECTS = [
     slug: "target-practise",
     title: "Target Practise",
     category: "illustration",
-    thumbnail: "assets/images/work/target_split_blast_rifle.webp",
+    thumbnail: "assets/images/work/target_practise_thumbnail.jpg",
     media: [
       {
         type: "pdf",
