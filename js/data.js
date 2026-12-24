@@ -177,6 +177,28 @@ const PROJECTS = [
     ]
   },
   {
+    slug: "beavis-and-butthead",
+    title: "Beavis and Butthead",
+    category: "animation",
+    thumbnail: "assets/images/work/beavis_pan.webp",
+    media: [
+      {
+        type: "video",
+        src: "assets/videos/beavis_and_butthead_animatic.mp4",
+        poster: "assets/images/work/beavis_pan.webp",
+        alt: "Beavis and Butthead animatic",
+        caption: "Animatic"
+      },
+      {
+        type: "video",
+        src: "assets/videos/beavis_and_butthead_scene_planning.mp4",
+        poster: "assets/images/work/beavis_pan.webp",
+        alt: "Beavis and Butthead scene planning",
+        caption: "Scene planning"
+      }
+    ]
+  },
+  {
     slug: "extra-work",
     title: "Extra Work",
     category: "illustration",
