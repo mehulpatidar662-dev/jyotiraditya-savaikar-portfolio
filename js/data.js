@@ -132,21 +132,6 @@ const PROJECTS = [
     ]
   },
   {
-    slug: "beavis-and-butt-head-layout",
-    title: "Beavis and Butt-Head Layout",
-    category: "animation",
-    thumbnail: "assets/images/work/beavis_pan.webp",
-    media: [
-      {
-        type: "video",
-        src: "assets/videos/beavis_layout_final.mp4",
-        poster: "assets/images/work/beavis_pan.webp",
-        alt: "Beavis and Butt-Head layout final",
-        caption: "Layout final"
-      }
-    ]
-  },
-  {
     slug: "target-practise",
     title: "Target Practise",
     category: "illustration",
