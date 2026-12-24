@@ -249,7 +249,7 @@ const PROJECTS = [
   {
     slug: "extra-work",
     title: "Extra Work",
-    category: "illustration",
+    category: "extra",
     thumbnail: "assets/images/work/xtra_final_2.webp",
     media: [
       {
