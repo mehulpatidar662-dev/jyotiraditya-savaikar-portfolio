@@ -187,7 +187,7 @@ const PROJECTS = [
     slug: "monkesh",
     title: "Monkesh",
     category: "illustration",
-    thumbnail: "assets/images/work/monkesh_01.webp",
+    thumbnail: "assets/images/work/monkesh_06.webp",
     media: [
       {
         type: "image",

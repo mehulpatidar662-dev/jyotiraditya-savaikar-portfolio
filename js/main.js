@@ -290,23 +290,45 @@
     cards.forEach((card) => card.classList.add("reveal-pending"));
 
     let revealBatch = 0;
+    const revealCard = (card) => {
+      if (!card.classList.contains("reveal-pending")) return;
+      const delay = (revealBatch % 6) * 45;
+      revealBatch += 1;
+      card.style.transitionDelay = `${delay}ms`;
+      card.classList.remove("reveal-pending");
+      card.classList.add("reveal-visible");
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const card = entry.target;
-          const delay = (revealBatch % 6) * 45;
-          revealBatch += 1;
-          card.style.transitionDelay = `${delay}ms`;
-          card.classList.remove("reveal-pending");
-          card.classList.add("reveal-visible");
-          observer.unobserve(card);
+          if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight + 40) return;
+          revealCard(entry.target);
+          observer.unobserve(entry.target);
         });
       },
       { threshold: 0.02, rootMargin: "0px 0px 40px 0px" }
     );
 
+    const sweepVisible = () => {
+      let remaining = 0;
+      cards.forEach((card) => {
+        if (!card.classList.contains("reveal-pending")) return;
+        if (card.getBoundingClientRect().top <= window.innerHeight + 40) {
+          revealCard(card);
+          observer.unobserve(card);
+        } else {
+          remaining += 1;
+        }
+      });
+      if (remaining === 0) {
+        window.removeEventListener("scroll", sweepVisible);
+      }
+    };
+
     cards.forEach((card) => observer.observe(card));
+    window.addEventListener("scroll", sweepVisible, { passive: true });
+    sweepVisible();
   }
 
   function renderProjectGrid(grid, category) {
@@ -854,6 +876,8 @@
         </div>
 
         <div class="about-content">
+          <h1 class="page-title">About me</h1>
+
           <p class="about-lead">${escapeHtml(SITE.bioLead)}</p>
 
           <p class="about-text">${escapeHtml(SITE.bioExpanded)}</p>
